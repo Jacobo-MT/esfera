@@ -1,4 +1,4 @@
-const N='esfera-1798068401',F=['./','regalo.bin?v=1798068401','caja.bin?v=1798068401','three.module.min.js','icono-mundo.png'];
+const N='esfera-1798068881',F=['./','regalo.bin?v=1798068881','caja.bin?v=1798068881','three.module.min.js','icono-mundo.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(N).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('esfera-')&&x!=N).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!='GET'||!(u.origin==location.origin||/^fonts\.(googleapis|gstatic)\.com$/.test(u.host)))return;
